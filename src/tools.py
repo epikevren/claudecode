@@ -35,6 +35,7 @@ def load_tool_snapshot() -> tuple[PortingModule, ...]:
 
 
 PORTED_TOOLS = load_tool_snapshot()
+_PORTED_TOOLS_BY_NAME: dict[str, PortingModule] = {m.name.lower(): m for m in PORTED_TOOLS}
 
 
 def build_tool_backlog() -> PortingBacklog:
@@ -46,11 +47,7 @@ def tool_names() -> list[str]:
 
 
 def get_tool(name: str) -> PortingModule | None:
-    needle = name.lower()
-    for module in PORTED_TOOLS:
-        if module.name.lower() == needle:
-            return module
-    return None
+    return _PORTED_TOOLS_BY_NAME.get(name.lower())
 
 
 def filter_tools_by_permission_context(tools: tuple[PortingModule, ...], permission_context: ToolPermissionContext | None = None) -> tuple[PortingModule, ...]:
